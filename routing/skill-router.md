@@ -16,7 +16,7 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | Category | Skills |
 |---|---:|
 | `productivity` | 20 |
-| `software-development` | 15 |
+| `software-development` | 18 |
 | `creative` | 13 |
 | `autonomous-ai-agents` | 9 |
 | `research` | 9 |
@@ -58,12 +58,11 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 ## High-Value Route Families
 
 - Hermes / skills / routing / governance / MCP -> search `software-development`, `mcp`, and `autonomous-ai-agents` routes.
-- Security research / audit / forensics / malware / cloud security -> search `devops` and `software-development` routes.
-- Research papers / literature / source intake -> search `research` routes.
-- Coding process / plans / TDD / debugging / review -> search `software-development` routes.
-- Productivity / documents / maps / Notion / Google Workspace -> search `productivity` routes.
-- Browser, desktop, automation, and devops tools -> search `devops`, `apple`, and `productivity` routes.
-- Creative / diagrams / animation / design -> search `creative` routes.
+- Security research / audit / forensics / malware / cloud security -> search `red-teaming` routes.
+- Research papers / literature / source intake -> search `research`, `paper2code`, and related community routes.
+- Coding process / plans / TDD / debugging / review -> search `software-development`, `aegis`, and community engineering routes.
+- Finance / markets / modeling -> search `finance`, `data-science`, and finance community routes.
+- Browser, desktop, automation, and devops tools -> search `devops`, `apple`, `mcp`, and `productivity` routes.
 
 ## Maintenance Rule
 

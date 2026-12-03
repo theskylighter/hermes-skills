@@ -164,7 +164,7 @@ cronjob_manage(action='create',
   prompt='<agent prompt from intelligent-engagement-agent skill>')
 ```
 - **no_agent=False**: LLM agent runs, final response text = Discord message
-- **deliver='discord:<channel_id>'**: Explicit channel ID (e.g., `discord:1553764499692060783`) survives thread archival
+- **deliver='discord:<channel_id>'**: Explicit channel ID (e.g., `discord:SNOWFLAKE_ID_PLACEHOLDER`) survives thread archival
 - **Prompt must enforce**: one action/run, ≤140 chars with counting, full https:// links, no markdown/bullets
 - **Agent MUST NOT call Discord tools** — no credentials in cron session; `deliver` handles posting
 

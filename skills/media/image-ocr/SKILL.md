@@ -3,7 +3,7 @@ title: Difficult Image OCR / Vision Analysis
 description: "OCR/vision for difficult images with fallback ladder."
 name: image-ocr
 version: 1.0.0
-author: shivam
+author: YOUR_NAME
 license: MIT
 tags: [media, vision, ocr, whiteboard, handwriting]
 metadata:

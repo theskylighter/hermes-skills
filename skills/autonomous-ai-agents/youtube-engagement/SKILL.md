@@ -50,7 +50,7 @@ Location: `~/.hermes/scripts/<instance>/data.json`
   ],
   "read_later": [],
   "settings": {
-    "discord_channel_id": "1554329506892746792",
+    "discord_channel_id": "SNOWFLAKE_ID_PLACEHOLDER",
     "max_hooks_per_video": 3,
     "nudge_cooldown_hours": 24
   },
@@ -133,7 +133,7 @@ STRATEGY UPDATE PROTOCOL: When you set STRATEGY_UPDATE flag, the system will app
 cronjob_manage(action='create',
   name='YouTube Engagement Agent',
   schedule='every 9h',
-  deliver='discord:1554329506892746792,telegram',
+  deliver='discord:SNOWFLAKE_ID_PLACEHOLDER,telegram',
   no_agent=False,
   skills=['youtube-engagement'],
   monitor='<instance>/wake_check.sh',
@@ -198,8 +198,8 @@ Models ignore "be concise" but respect hard limits with counting instructions.
 
 ## Delivery Targets
 
-- `discord:1554329506892746792` — specific Discord channel
-- `discord:1554329506892746792,telegram` — multi-platform fanout
+- `discord:SNOWFLAKE_ID_PLACEHOLDER` — specific Discord channel
+- `discord:SNOWFLAKE_ID_PLACEHOLDER,telegram` — multi-platform fanout
 - `attach_to_session: true` — makes deliveries continuable (reply in thread)
 
 ## Common Pitfalls

@@ -18,3 +18,12 @@
 - [ ] Render dharamshala_mcleodganj_dalhousie_v4.pdf, view preview pages
 
 ## Review
+
+# Image-place verifier (design only)
+
+- [x] Write VERIFIER_DESIGN.md
+- [ ] User approves design and answers section 11
+- [ ] Phase 1: integrity + provenance + render gate (not started)
+
+## Review
+No skill code changed. v4 trip/PDF found broken: 3 logo placeholders, hydrangea for Kalatop (design section 0.1).

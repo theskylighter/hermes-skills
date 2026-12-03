@@ -927,6 +927,33 @@
     "triggers": []
   },
   {
+    "category": "software-development",
+    "description": "Test skill.",
+    "name": "test-skill",
+    "original_path_key": "software-development/test-skill",
+    "path": "skills/software-development/test-skill/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "Test skill 2.",
+    "name": "test-skill-2",
+    "original_path_key": "software-development/test-skill-2",
+    "path": "skills/software-development/test-skill-2/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "Test skill 3.",
+    "name": "test-skill-3",
+    "original_path_key": "software-development/test-skill-3",
+    "path": "skills/software-development/test-skill-3/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
     "category": "subject-primer-builder",
     "description": "\"Build a targeted exam-prep primer for any university course.\"",
     "name": "subject-primer-builder",

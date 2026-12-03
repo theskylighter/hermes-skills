@@ -95,7 +95,7 @@ cronjob_manage(action='create',
   prompt='<agent prompt from template above>')
 ```
 
-**Critical**: `deliver='discord:<channel_id>'` + `no_agent=False` = agent's final response text is auto-posted to the specified Discord channel. The agent MUST NOT call Discord/Telegram tools (no credentials in cron session). Use explicit channel ID (e.g., `discord:1553764499692060783`) — survives thread archival/renaming. `deliver='origin'` pins to creation thread which breaks if archived.
+**Critical**: `deliver='discord:<channel_id>'` + `no_agent=False` = agent's final response text is auto-posted to the specified Discord channel. The agent MUST NOT call Discord/Telegram tools (no credentials in cron session). Use explicit channel ID (e.g., `discord:SNOWFLAKE_ID_PLACEHOLDER`) — survives thread archival/renaming. `deliver='origin'` pins to creation thread which breaks if archived.
 
 ## Hook Generation Rules
 
@@ -140,7 +140,7 @@ Links MUST be full `https://youtu.be/...` or `https://www.youtube.com/watch?v=..
 
 **Delivery Target Format**
 
-For Discord channels, use `deliver='discord:<channel_id>'` (e.g., `discord:1553764499692060783`). Omitting `deliver` or using `origin` delivers to the thread where the job was created. Explicit channel ID survives thread archival/renaming.
+For Discord channels, use `deliver='discord:<channel_id>'` (e.g., `discord:SNOWFLAKE_ID_PLACEHOLDER`). Omitting `deliver` or using `origin` delivers to the thread where the job was created. Explicit channel ID survives thread archival/renaming.
 
 **Gateway Connection Errors Are Not Fatal**
 

@@ -3,7 +3,7 @@ title: Cron Job Management
 name: cron-job-management
 description: "Debug Hermes cron jobs: status, logs, testing."
 version: 1.0.0
-author: shivam
+author: YOUR_NAME
 license: MIT
 tags: [cron, debugging, automation, monitoring]
 related_skills: [product-price-monitor]
@@ -65,7 +65,7 @@ Both layers can be broken at once. Fix both or the job still silently delivers n
 - **Agent-mode character limits.** For agent-based jobs (`no_agent: false`), the agent's final response text is delivered. If the prompt allows verbose output, the agent will exceed Discord's 2000-char limit silently. Fix: enforce hard character limit in prompt (≤140 for one-liners, ≤1900 for multi-line) with explicit counting instruction: "Count characters. If over X, CUT IT."
 - **Full clickable URLs required.** Links in agent responses must be `https://youtu.be/...` or `https://www.youtube.com/watch?v=...` — bare `youtu.be/...` is NOT clickable in Discord. Prompt must specify: "FULL https://youtu.be/... link."
 - **Gateway connection errors are not fatal.** Cron runs may show "Gateway connection failed; no local fallback" or "Fire claim ownership lost" but the message may still be delivered. Verify by fetching messages in the target channel (`discord` tool `fetch_messages`), not by job status alone. If message appears, the run succeeded.
-- **Delivery target format for Discord.** Use `deliver='discord:<channel_id>'` (e.g., `discord:1553764499692060783`) for explicit channel delivery. This survives thread archival/renaming. `deliver='origin'` pins to the creation thread which breaks if archived.
+- **Delivery target format for Discord.** Use `deliver='discord:<channel_id>'` (e.g., `discord:SNOWFLAKE_ID_PLACEHOLDER`) for explicit channel delivery. This survives thread archival/renaming. `deliver='origin'` pins to the creation thread which breaks if archived.
 - **Agent-mode vs script-mode delivery differ.** Agent-mode jobs (`no_agent: false`) deliver the agent's final response text; script-mode jobs (`no_agent: true`) deliver the script's raw stdout. A script that works when run manually (printing full markdown) will fail silently on Discord if it exceeds the char limit. The fix is a separate concise output block for cron delivery, not the full file content.
 
 ## Durable logs: never write a record a later job reads to scratch

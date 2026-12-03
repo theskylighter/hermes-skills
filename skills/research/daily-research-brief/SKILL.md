@@ -35,7 +35,7 @@ after 9 AM), or the user just wants a one-off fact check (use `grounded-citation
 || Index file (script-written) | `$VAULT/Hermes/Daily_Research/Daily_Research_Index.md` ||
 || Enriched brief (agent-written) | `$VAULT/Hermes/Daily_Research/Daily_Research_Brief_<YYYY-MM-DD>.md` ||
 | Pre-run script | `~/.hermes/scripts/daily_research_brief.sh` |
-| Discord channel | `1554329506892746792` |
+| Discord channel | `SNOWFLAKE_ID_PLACEHOLDER` |
 | Git remote | `git@github.com:theskylighter/Obsidian-Vault.git` |
 
 **Never** write the deliverable to `~/`. The vault is on the NTFS mount; `~/` is not the deliverable location.

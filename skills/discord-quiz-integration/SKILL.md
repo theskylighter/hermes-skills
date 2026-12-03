@@ -39,7 +39,7 @@ load_dotenv(os.path.expanduser("~/.hermes/.env"))
 
 # After Telegram config block:
 DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
-DISCORD_CHANNEL_ID = "1553811722530197504"  # #daily-quiz channel
+DISCORD_CHANNEL_ID = "SNOWFLAKE_ID_PLACEHOLDER"  # #daily-quiz channel
 DISCORD_API = "https://discord.com/api/v10"
 ```
 
@@ -92,7 +92,7 @@ from dotenv import load_dotenv
 load_dotenv(os.path.expanduser("~/.hermes/.env"))
 
 DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
-DISCORD_CHANNEL_ID = "1553811722530197504"
+DISCORD_CHANNEL_ID = "SNOWFLAKE_ID_PLACEHOLDER"
 DISCORD_API = "https://discord.com/api/v10"
 ```
 
@@ -127,7 +127,7 @@ To test Discord posting manually before relying on cron:
 
 ```bash
 BOT_TOKEN="$(grep DISCORD_BOT_TOKEN ~/.hermes/.env | cut -d= -f2)"
-CHANNEL_ID="1553811722530197504"
+CHANNEL_ID="SNOWFLAKE_ID_PLACEHOLDER"
 
 # Poll
 curl -s -X POST "https://discord.com/api/v10/channels/${CHANNEL_ID}/messages" \

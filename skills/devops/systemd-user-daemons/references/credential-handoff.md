@@ -45,7 +45,7 @@ single quotes literally, and the naive dotenv parsers used by these apps
 strip the surrounding quotes:
 
 ```bash
-CAPTIVE_PORTAL_USERNAME='2023uai1819'
+CAPTIVE_PORTAL_USERNAME='YOUR_USERNAME'
 CAPTIVE_PORTAL_PASSWORD='pa$$word'
 ```
 

@@ -40,7 +40,7 @@ Location: `~/.hermes/scripts/youtube_watchlater_reminder.py`
 
 ```python
 #!/usr/bin/env python3
-# Fetches Watch Later playlist and posts to Discord channel 1554329506892746792
+# Fetches Watch Later playlist and posts to Discord channel SNOWFLAKE_ID_PLACEHOLDER
 ```
 
 ## Cron Setup
@@ -52,7 +52,7 @@ Location: `~/.hermes/scripts/youtube_watchlater_reminder.py`
 
 ## Discord Channel
 
-**Fixed channel:** `1554329506892746792` (YouTube Watch Later reminders only)
+**Fixed channel:** `SNOWFLAKE_ID_PLACEHOLDER` (YouTube Watch Later reminders only)
 
 **Routing rule:** This channel receives ONLY the weekly Watch Later digest. No other content types.
 

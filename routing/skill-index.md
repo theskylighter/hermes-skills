@@ -3,7 +3,7 @@
 Generated from the local Hermes runtime by `scripts/sync_publishable_from_runtime.py`.
 Paths are repository-relative and safe to publish.
 
-Total active published skills: 112
+Total active published skills: 115
 
 | Route | Path | Description |
 |---|---|---|
@@ -110,6 +110,9 @@ Total active published skills: 112
 | `spike` | `skills/software-development/spike/SKILL.md` | "Throwaway experiments to validate an idea before build." |
 | `systematic-debugging` | `skills/software-development/systematic-debugging/SKILL.md` | "4-phase root cause debugging: understand bugs before fixing." |
 | `test-driven-development` | `skills/software-development/test-driven-development/SKILL.md` | "TDD: enforce RED-GREEN-REFACTOR, tests before code." |
+| `test-skill` | `skills/software-development/test-skill/SKILL.md` | Test skill. |
+| `test-skill-2` | `skills/software-development/test-skill-2/SKILL.md` | Test skill 2. |
+| `test-skill-3` | `skills/software-development/test-skill-3/SKILL.md` | Test skill 3. |
 | `subject-primer-builder` | `skills/subject-primer-builder/SKILL.md` | "Build a targeted exam-prep primer for any university course." |
 | `google_places` | `skills/travel/google_places/SKILL.md` | "Google Places API: discovery engine for restaurants/attractions. Live ratings, open status, maps links." |
 | `google_weather` | `skills/travel/google_weather/SKILL.md` | "Query real-time weather and conditions for any location using the Google Weather API." |

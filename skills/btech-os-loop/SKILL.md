@@ -2,7 +2,7 @@
 name: btech-os-loop
 description: "Inject telemetry alerts at top of responses."
 version: 1.0.0
-author: shivam
+author: YOUR_NAME
 license: MIT
 platforms: [linux]
 metadata:

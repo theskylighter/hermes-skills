@@ -2,7 +2,7 @@
 name: omniroute-web-backend
 description: "Route Hermes web search/extract via local OmniRoute gateway."
 version: 1.0.0
-author: shivam
+author: YOUR_NAME
 license: MIT
 metadata:
   hermes:

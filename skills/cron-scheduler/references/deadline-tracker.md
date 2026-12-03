@@ -111,7 +111,7 @@ done
 cronjob_manage(action='create',
   name='Deadline tracker',
   schedule='0 9,14,19 * * *',
-  deliver='discord:1553764499692060783',
+  deliver='discord:SNOWFLAKE_ID_PLACEHOLDER',
   script='deadlines_report.sh',
   no_agent=True)
 ```

@@ -13,7 +13,7 @@ metadata:
 
 # Vox Reel Maker — @naometzger Workflow Skill
 
-**Source:** [@naometzger X.com article](https://x.com/naometzger/status/2122388352515047680) — 154K views on last 2 reels, 600+ "how??" comments
+**Source:** [@naometzger X.com article](https://x.com/naometzger/status/SNOWFLAKE_ID_PLACEHOLDER) — 154K views on last 2 reels, 600+ "how??" comments
 
 **Tools:** Opus (primary), Fable (research-heavy), nano banana API (images), Manuscripter (paid accelerator)
 

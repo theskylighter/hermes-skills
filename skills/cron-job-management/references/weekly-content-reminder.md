@@ -49,7 +49,7 @@ cronjob_manage(action='create',
     {"url": "https://example.com", "title": "...", "category": "Research", "added": "2026-11-29", "notes": "..."}
   ],
   "settings": {
-    "discord_channel_id": "1553762374505201724",
+    "discord_channel_id": "DISCORD_CHANNEL_ID_PLACEHOLDER",
     "summary_max_length": 500,
     "max_videos_per_reminder": 10
   }

@@ -167,8 +167,8 @@ console.log('OK');
 - **Never include Co-Authored-By: Claude** in commits
 - Configure git author before committing:
   ```bash
-  git config user.name "Shivam"
-  git config user.email "2023uai1819@mnit.ac.in"
+  git config user.name "YOUR_NAME"
+  git config user.email "YOUR_EMAIL"
   ```
 - If commits already have Co-Authored-By, rewrite history:
   ```bash

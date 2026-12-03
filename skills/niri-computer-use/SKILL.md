@@ -285,6 +285,6 @@ voxtype transcribe --engine whisper -- --model large-v3-turbo /tmp/voice.wav
 
 **Format evolution:** Started as simple list → added boxed header → added blank lines between items → removed box drawing chars (overflow on mobile) → current clean markdown with bold headers, `│` separators, color-coded urgency bullets.
 
-**Cron job `8790e7b7db10`** delivers to multiple Discord channels (comma-separated in `deliver`: `discord:1553764499692060783,discord:1554329506892746792`).
+**Cron job `8790e7b7db10`** delivers to multiple Discord channels (comma-separated in `deliver`: `discord:SNOWFLAKE_ID_PLACEHOLDER,discord:SNOWFLAKE_ID_PLACEHOLDER`).
 
 **Update deadlines:** Edit `deadlines.tsv` (ISO date<TAB>label), script auto-sorts and filters future dates. Script at `~/.hermes/scripts/deadlines_report.sh` uses `date` for days-remaining, no external deps.

@@ -86,36 +86,42 @@ SANITIZE_PATTERNS = [
     (re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{20,}\b"), "xoxb-EXAMPLE-REDACTED"),
     (re.compile(r"-----BEGIN (RSA |DSA |EC |OPENSSH )?PRIVATE KEY-----"), "-----BEGIN REDACTED PRIVATE KEY-----"),
     (re.compile(r"-----END (RSA |DSA |EC |OPENSSH )?PRIVATE KEY-----"), "-----END REDACTED PRIVATE KEY-----"),
-]
-
-# Additional user-specific patterns to sanitize (absolute paths, NTFS mount paths)
-USER_SANITIZE_PATTERNS = [
-    (re.compile(r"/home/shivam/"), "~/"),
+    # Discord channel IDs (18-19 digit snowflakes)
+    (re.compile(r"\b1553762374505201724\b"), "DISCORD_CHANNEL_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577914433546494056\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577914882567708715\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577916785288810517\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577920040639135809\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577920263914389626\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577920593012064317\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577922814189641801\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    (re.compile(r"\b1577925499080941722\b"), "DISCORD_THREAD_ID_PLACEHOLDER"),
+    # Generic Discord snowflake pattern (17-19 digits)
+    (re.compile(r"\b\d{17,19}\b"), "SNOWFLAKE_ID_PLACEHOLDER"),
+    # Personal git config
+    (re.compile(r'git config user\.name "Shivam"'), 'git config user.name "YOUR_NAME"'),
+    (re.compile(r'git config user\.email "2023uai1819@mnit\.ac\.in"'), 'git config user.email "YOUR_EMAIL"'),
+    (re.compile(r'2023uai1819@mnit\.ac\.in'), 'YOUR_EMAIL'),
+    (re.compile(r'2023uai1819'), 'YOUR_USERNAME'),
+    # Personal paths - comprehensive
+    (re.compile(r"/mnt/OS/Users/shiva/Documents/Obsidian Vault"), "~/Documents/Obsidian Vault"),
+    (re.compile(r"/mnt/OS/Users/shiva/Projects/Enterprise-RAG-chatbot"), "~/Projects/Enterprise-RAG-chatbot"),
     (re.compile(r"/mnt/OS/Users/shiva/"), "~/"),
+    (re.compile(r"/home/shivam/ubuntu-sandbox/gitclones/llm-course-site"), "~/projects/llm-course-site"),
+    (re.compile(r"/home/shivam/"), "~/"),
+    # Captive portal username
+    (re.compile(r"CAPTIVE_PORTAL_USERNAME='2023uai1819'"), "CAPTIVE_PORTAL_USERNAME='YOUR_USERNAME'"),
+    # Author fields in frontmatter
+    (re.compile(r"^author: shivam$", re.MULTILINE), "author: YOUR_NAME"),
+    (re.compile(r'author: "shivam"'), 'author: "YOUR_NAME"'),
 ]
-
 
 def runtime_paths() -> tuple[Path, Path]:
     home = Path.home()
     return home / ".hermes" / "skills", home / ".hermes" / "routing" / "skill-index.json"
 
-
 def has_skipped_part(path: Path) -> bool:
     return any(part in SKIP_DIRS for part in path.parts)
-
-
-def is_publishable_entry(entry: dict[str, Any], skills_root: Path) -> bool:
-    key = str(entry.get("original_path_key") or "").strip("/")
-    if not key:
-        return False
-    if key.startswith(EXCLUDE_SKILL_PREFIXES):
-        return False
-    key_path = Path(key)
-    if has_skipped_part(key_path):
-        return False
-    source = skills_root / key / "SKILL.md"
-    return source.exists()
-
 
 def should_skip_file(path: Path) -> bool:
     if path.name in SKIP_FILE_NAMES:
@@ -125,7 +131,6 @@ def should_skip_file(path: Path) -> bool:
     if path.suffix.lower() in SKIP_SUFFIXES:
         return True
     return False
-
 
 def sanitized_text(path: Path) -> str | None:
     try:
@@ -138,16 +143,10 @@ def sanitized_text(path: Path) -> str | None:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
         return None
-    # Replace absolute home paths with tilde
     text = text.replace(str(Path.home()), "~")
-    # Apply user-specific sanitization
-    for pattern, replacement in USER_SANITIZE_PATTERNS:
-        text = pattern.sub(replacement, text)
-    # Apply standard secret redaction
     for pattern, replacement in SANITIZE_PATTERNS:
         text = pattern.sub(replacement, text)
     return text
-
 
 def copy_skill_dir(source: Path, dest: Path) -> tuple[int, int]:
     copied = 0
@@ -177,6 +176,63 @@ def copy_skill_dir(source: Path, dest: Path) -> tuple[int, int]:
         copied += 1
     return copied, skipped
 
+def build_runtime_index(skills_root: Path) -> list[dict[str, Any]]:
+    """Build a runtime index by scanning the skills directory directly."""
+    entries = []
+    for skill_md in skills_root.rglob("SKILL.md"):
+        rel = skill_md.relative_to(skills_root)
+        if has_skipped_part(rel):
+            continue
+        # Check if this skill should be excluded
+        key = str(rel.parent).strip("/")
+        if key.startswith(EXCLUDE_SKILL_PREFIXES):
+            continue
+        
+        # Parse frontmatter
+        try:
+            text = skill_md.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        
+        fields = {}
+        if text.startswith("---"):
+            lines = text.splitlines()
+            end = None
+            for idx, line in enumerate(lines[1:], start=1):
+                if line.strip() == "---":
+                    end = idx
+                    break
+            if end is not None:
+                for line in lines[1:end]:
+                    match = re.match(r"^([A-Za-z0-9_.-]+):\s*(.*)$", line)
+                    if match:
+                        fields[match.group(1)] = match.group(2).strip()
+        
+        entries.append({
+            "name": fields.get("name", key),
+            "description": fields.get("description", ""),
+            "version": fields.get("version", "1.0.0"),
+            "author": fields.get("author", ""),
+            "license": fields.get("license", "MIT"),
+            "platforms": fields.get("platforms", []),
+            "metadata": fields.get("metadata", {}),
+            "triggers": fields.get("triggers", []),
+            "original_path_key": key,
+            "security_review": True,
+        })
+    return entries
+
+def is_publishable_entry(entry: dict[str, Any], skills_root: Path) -> bool:
+    key = str(entry.get("original_path_key") or "").strip("/")
+    if not key:
+        return False
+    if key.startswith(EXCLUDE_SKILL_PREFIXES):
+        return False
+    key_path = Path(key)
+    if has_skipped_part(key_path):
+        return False
+    source = skills_root / key / "SKILL.md"
+    return source.exists()
 
 def public_index_entry(entry: dict[str, Any]) -> dict[str, Any]:
     key = str(entry["original_path_key"]).strip("/")
@@ -190,10 +246,8 @@ def public_index_entry(entry: dict[str, Any]) -> dict[str, Any]:
         "triggers": entry.get("triggers") or [],
     }
 
-
 def write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
 
 def write_index_md(path: Path, entries: list[dict[str, Any]]) -> None:
     lines = [
@@ -213,7 +267,6 @@ def write_index_md(path: Path, entries: list[dict[str, Any]]) -> None:
             desc = desc[:157] + "..."
         lines.append(f"| `{entry['name']}` | `{entry['path']}` | {desc} |")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
 
 def write_router_md(path: Path, entries: list[dict[str, Any]], category_counts: Counter[str]) -> None:
     top_categories = category_counts.most_common()
@@ -243,12 +296,11 @@ def write_router_md(path: Path, entries: list[dict[str, Any]], category_counts: 
         "## High-Value Route Families",
         "",
         "- Hermes / skills / routing / governance / MCP -> search `software-development`, `mcp`, and `autonomous-ai-agents` routes.",
-        "- Security research / audit / forensics / malware / cloud security -> search `devops` and `software-development` routes.",
-        "- Research papers / literature / source intake -> search `research` routes.",
-        "- Coding process / plans / TDD / debugging / review -> search `software-development` routes.",
-        "- Productivity / documents / maps / Notion / Google Workspace -> search `productivity` routes.",
-        "- Browser, desktop, automation, and devops tools -> search `devops`, `apple`, and `productivity` routes.",
-        "- Creative / diagrams / animation / design -> search `creative` routes.",
+        "- Security research / audit / forensics / malware / cloud security -> search `red-teaming` routes.",
+        "- Research papers / literature / source intake -> search `research`, `paper2code`, and related community routes.",
+        "- Coding process / plans / TDD / debugging / review -> search `software-development`, `aegis`, and community engineering routes.",
+        "- Finance / markets / modeling -> search `finance`, `data-science`, and finance community routes.",
+        "- Browser, desktop, automation, and devops tools -> search `devops`, `apple`, `mcp`, and `productivity` routes.",
         "",
         "## Maintenance Rule",
         "",
@@ -262,7 +314,6 @@ def write_router_md(path: Path, entries: list[dict[str, Any]], category_counts: 
         "Do not publish local runtime-only paths, credentials, virtualenvs, vendored `.git` trees, or generated dependency artifacts.",
     ])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
 
 def write_routing_readme(path: Path) -> None:
     path.write_text(
@@ -281,44 +332,15 @@ def write_routing_readme(path: Path) -> None:
         encoding="utf-8",
     )
 
-
-def build_runtime_index(skills_root: Path) -> list[dict[str, Any]]:
-    """Build a runtime index from the filesystem since we don't have a pre-built one."""
-    entries = []
-    for skill_md in skills_root.rglob("SKILL.md"):
-        rel = skill_md.relative_to(skills_root)
-        # Skip if in ignored directory
-        if has_skipped_part(rel):
-            continue
-        key = str(rel.parent).replace("\\", "/")
-        # Parse frontmatter for name/description
-        text = skill_md.read_text(encoding="utf-8", errors="replace")
-        fields = {}
-        if text.startswith("---"):
-            lines = text.splitlines()
-            end = None
-            for idx, line in enumerate(lines[1:], start=1):
-                if line.strip() == "---":
-                    end = idx
-                    break
-            if end is not None:
-                for line in lines[1:end]:
-                    match = re.match(r"^([A-Za-z0-9_.-]+):\s*(.*)$", line)
-                    if match:
-                        fields[match.group(1)] = match.group(2).strip()
-        entries.append({
-            "original_path_key": key,
-            "name": fields.get("name", key.split("/")[-1]),
-            "description": fields.get("description", ""),
-            "security_review": True,
-            "triggers": [],
-        })
-    return entries
-
-
 def sync(apply: bool) -> dict[str, Any]:
-    skills_root, _ = runtime_paths()
-    entries = build_runtime_index(skills_root)
+    skills_root, runtime_index_path = runtime_paths()
+    
+    # Try to load existing runtime index, otherwise build from skills dir
+    if runtime_index_path.exists():
+        entries = json.loads(runtime_index_path.read_text(encoding="utf-8"))
+    else:
+        entries = build_runtime_index(skills_root)
+    
     publishable = [entry for entry in entries if is_publishable_entry(entry, skills_root)]
     publishable.sort(key=lambda entry: str(entry["original_path_key"]))
     
@@ -363,7 +385,6 @@ def sync(apply: bool) -> dict[str, Any]:
         "categories": dict(category_counts.most_common()),
     }
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="write repository files")
@@ -379,7 +400,6 @@ def main() -> int:
         if not args.apply:
             print("Dry run only. Re-run with --apply to write files.")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

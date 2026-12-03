@@ -4,16 +4,16 @@
 
 | Purpose | Channel ID |
 |---|---|
-| `#logs-and-configs` — operational logs, config changes, failures | `1553808906872954997` |
-| `daily-briefs` — daily research brief content | `1554329506892746792` |
-| `routine-nudges` — habit/class/study nudges, daily task check-ins | `1554163526010929243` |
-| `#workspace` — general | `1553762374505201724` |
+| `#logs-and-configs` — operational logs, config changes, failures | `SNOWFLAKE_ID_PLACEHOLDER` |
+| `daily-briefs` — daily research brief content | `SNOWFLAKE_ID_PLACEHOLDER` |
+| `routine-nudges` — habit/class/study nudges, daily task check-ins | `SNOWFLAKE_ID_PLACEHOLDER` |
+| `#workspace` — general | `DISCORD_CHANNEL_ID_PLACEHOLDER` |
 
-Guild `1479733842561601639`.
+Guild `SNOWFLAKE_ID_PLACEHOLDER`.
 
 **Routing rule (standing preference):** operational logs go to `#logs-and-configs`, content briefs go to `daily-briefs`. Stop routing logs and config messages to Telegram — the user raised this repeatedly. Telegram stays for the quiz system only.
 
-**Digits transcribe easily.** `1553808906872954997` vs `1553808906892746797` differ by two transposed digits and the typo one produces a clean `404 Unknown Channel` that looks exactly like a deleted channel. Always echo the ID back digit-grouped before using it.
+**Digits transcribe easily.** `SNOWFLAKE_ID_PLACEHOLDER` vs `SNOWFLAKE_ID_PLACEHOLDER` differ by two transposed digits and the typo one produces a clean `404 Unknown Channel` that looks exactly like a deleted channel. Always echo the ID back digit-grouped before using it.
 
 ## Verify a channel ID before touching the user
 

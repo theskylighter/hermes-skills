@@ -823,7 +823,7 @@ When adding interactive diagrams (Excalidraw, Mermaid, custom React components) 
 ### Git & Deployment Preferences
 
 - **Never include Co-Authored-By: Claude** in commits
-- **Git author:** `git config user.name "Shivam" && git config user.email "2023uai1819@mnit.ac.in"`
+- **Git author:** `git config user.name "YOUR_NAME" && git config user.email "YOUR_EMAIL"`
 - **Force-push only with explicit user confirmation** — explain consequences first
 - **Vercel project naming:** prefer descriptive names (e.g., `llm-course` not `llm-course-site`)
 - **Verify live URL** after deployment: `curl -s -o /dev/null -w "%{http_code}" https://<project>.vercel.app`
@@ -879,8 +879,8 @@ console.log('OK');
 - **Never include Co-Authored-By: Claude** in commits
 - Configure git author before committing:
   ```bash
-  git config user.name "Shivam"
-  git config user.email "2023uai1819@mnit.ac.in"
+  git config user.name "YOUR_NAME"
+  git config user.email "YOUR_EMAIL"
   ```
 - If commits already have Co-Authored-By, rewrite history:
   ```bash

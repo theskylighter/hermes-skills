@@ -2,7 +2,7 @@
 name: sysaudit
 description: "Use when the user asks about system health, what's broken/failing on the laptop, crash-looping services, silent errors, disk space, or 'last night's audit'. Reads the nightly sysaudit report."
 version: "1.0.0"
-author: shivam
+author: YOUR_NAME
 license: MIT
 platforms: [linux]
 metadata:

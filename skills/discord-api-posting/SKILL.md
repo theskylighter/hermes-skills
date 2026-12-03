@@ -3,7 +3,7 @@ title: Discord API Posting
 name: discord-api-posting
 description: "Send Discord messages via API when Hermes tools lack send."
 version: 1.0.0
-author: shivam
+author: YOUR_NAME
 license: MIT
 tags: [discord, messaging, api, curl]
 metadata:
@@ -79,8 +79,8 @@ Where `poll_payload.json` contains the poll structure (see [references/polls.md]
 
 | Channel ID | Purpose | Allowed Content |
 |---|---|---|
-| `1554329506892746792` | YouTube Watch Later weekly reminders | Only YouTube Watch Later digest posts (weekly cron) |
-| `1553762374505201724` (DISCORD_HOME_CHANNEL) | General Hermes output | All other bot responses, research results, general notifications |
+| `SNOWFLAKE_ID_PLACEHOLDER` | YouTube Watch Later weekly reminders | Only YouTube Watch Later digest posts (weekly cron) |
+| `DISCORD_CHANNEL_ID_PLACEHOLDER` (DISCORD_HOME_CHANNEL) | General Hermes output | All other bot responses, research results, general notifications |
 
 **Before posting**, verify the channel ID matches the content type. Sending Ori-Mnemos setup instructions or fashion advice to the YouTube reminders channel violates this rule.
 

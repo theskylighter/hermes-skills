@@ -147,7 +147,7 @@ Runs every 30 minutes during active hours (08:00–23:00), reads Obsidian log, e
 cronjob_manage(action='create',
   name='Daily Routine Nudge',
   schedule='*/30 8-23 * * *',
-  deliver='discord:1553764499692060783',
+  deliver='discord:SNOWFLAKE_ID_PLACEHOLDER',
   script='daily_routine_nudge.sh',
   no_agent=True)
 ```
@@ -159,7 +159,7 @@ Uses weekly-review-planning skill.
 cronjob_manage(action='create',
   name='Weekly Review',
   schedule='0 10 * * 0',
-  deliver='discord:1553764499692060783',
+  deliver='discord:SNOWFLAKE_ID_PLACEHOLDER',
   no_agent=False,
   prompt='Run weekly review per weekly-review-planning skill. Read Obsidian Daily-Tasks-Log.md for last 7 days, goals.tsv, deadlines.tsv. Output: Wins, Overdue/At Risk, Waiting, Stalled, Next Week Outcomes, Proposed Updates. ≤1900 chars. Final response = Discord message. No connector tools.')
 ```
@@ -171,7 +171,7 @@ Reviews goals.tsv progress, updates focus areas.
 cronjob_manage(action='create',
   name='Monthly Goal Alignment',
   schedule='0 9 1 * *',
-  deliver='discord:1553764499692060783',
+  deliver='discord:SNOWFLAKE_ID_PLACEHOLDER',
   no_agent=False,
   prompt='Read goals.tsv and state.json. Assess 1yr/2-5yr/10yr/20yr goal progress. Identify 1-2 focus areas for the month. Propose concrete weekly milestones. Update state.json. Output: Monthly focus + 4 weekly milestones. ≤1900 chars. Final response = Discord message. No connector tools.')
 ```
@@ -183,7 +183,7 @@ Deep review using life-coach skill methodology.
 cronjob_manage(action='create',
   name='Quarterly Life Audit',
   schedule='0 9 1 1,4,7,10 *',
-  deliver='discord:1553764499692060783',
+  deliver='discord:SNOWFLAKE_ID_PLACEHOLDER',
   no_agent=False,
   prompt='Load personal-life-coach skill + life-coach skill. Conduct quarterly audit: Wheel of Life scoring, GROW model review of each horizon, ambivalence check, experiment review. Update goals.tsv statuses. Output: Wheel scores, key insights, 1 experiment for next quarter. ≤1900 chars. Final response = Discord message. No connector tools.')
 ```
@@ -195,7 +195,7 @@ Fires approximately once every 2–3 weeks. Runs daily at 10:00, uses weighted r
 cronjob_manage(action='create',
   name='Proactive Random Check-in',
   schedule='0 10 * * *',
-  deliver='discord:1553764499692060783',
+  deliver='discord:SNOWFLAKE_ID_PLACEHOLDER',
   script='proactive_checkin.sh',
   no_agent=True)
 ```
